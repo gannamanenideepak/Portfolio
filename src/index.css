@@ -1,0 +1,369 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted Archivo Black Display Font */
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ArchivoBlack.woff2') format('woff2');
+}
+
+/* Base smooth scroll settings */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid #504027;
+  outline-offset: 2px;
+}
+
+/* Warm card styling with soft brown shadow, zero blur */
+.warm-card {
+  background-color: #FCCEAB;
+  border: 1px solid #AA817E;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.warm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(80, 64, 39, 0.16);
+}
+
+/* Marquee infinite scroll keyframes using purely transform */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-projects-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-projects-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-games {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+  will-change: transform;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Typewriter blinking cursor */
+@keyframes blinkCursor {
+  0%, 45% {
+    opacity: 1;
+  }
+  50%, 95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Organic floating keyframes for background elements */
+@keyframes floatSlow1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(6deg);
+  }
+}
+
+@keyframes floatSlow2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(18px) rotate(-8deg);
+  }
+}
+
+@keyframes floatSlow3 {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  33% {
+    transform: translate(12px, -10px) rotate(4deg);
+  }
+  66% {
+    transform: translate(-8px, 12px) rotate(-5deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+.animate-spin-slow {
+  animation: slowSpin 60s linear infinite;
+  will-change: transform;
+}
+
+.animate-spin-reverse-slow {
+  animation: slowSpinReverse 75s linear infinite;
+  will-change: transform;
+}
+
+.animate-blink {
+  animation: blinkCursor 0.85s infinite;
+}
+
+.animate-float-1 {
+  animation: floatSlow1 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-2 {
+  animation: floatSlow2 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-3 {
+  animation: floatSlow3 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Autonomous agent cursor movement */
+@keyframes agentCursorMove1 {
+  0% {
+    transform: translate(62vw, 16vh);
+  }
+  25% {
+    transform: translate(76vw, 30vh);
+  }
+  50% {
+    transform: translate(55vw, 44vh);
+  }
+  75% {
+    transform: translate(70vw, 20vh);
+  }
+  100% {
+    transform: translate(62vw, 16vh);
+  }
+}
+
+@keyframes agentCursorMove2 {
+  0% {
+    transform: translate(40vw, 58vh);
+  }
+  30% {
+    transform: translate(28vw, 38vh);
+  }
+  65% {
+    transform: translate(48vw, 52vh);
+  }
+  85% {
+    transform: translate(36vw, 68vh);
+  }
+  100% {
+    transform: translate(40vw, 58vh);
+  }
+}
+
+@keyframes cursorClickPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  48% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.85);
+  }
+  52% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rippleEffect {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.animate-agent-1 {
+  animation: agentCursorMove1 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-agent-2 {
+  animation: agentCursorMove2 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cursor-pulse {
+  animation: cursorClickPulse 6s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: rippleEffect 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes agentCursorMove3 {
+  0% {
+    transform: translate(14vw, 24vh);
+  }
+  33% {
+    transform: translate(26vw, 12vh);
+  }
+  66% {
+    transform: translate(18vw, 38vh);
+  }
+  100% {
+    transform: translate(14vw, 24vh);
+  }
+}
+
+@keyframes sonarExpand {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-agent-3 {
+  animation: agentCursorMove3 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sonar-1 {
+  animation: sonarExpand 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sonar-2 {
+  animation: sonarExpand 5.5s cubic-bezier(0.16, 1, 0.3, 1) 2.75s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 3s linear infinite;
+}
+
+/* Pause animation on hover */
+.marquee-container:hover .animate-marquee-left,
+.marquee-container:hover .animate-marquee-right,
+.marquee-container:hover .animate-marquee-projects-left,
+.marquee-container:hover .animate-marquee-projects-right,
+.marquee-container:hover .animate-marquee-games {
+  animation-play-state: paused !important;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-marquee-projects-left,
+  .animate-marquee-projects-right,
+  .animate-marquee-games {
+    animation: none !important;
+    width: auto !important;
+    flex-wrap: wrap !important;
+  }
+}
