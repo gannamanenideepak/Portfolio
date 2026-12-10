@@ -693,8 +693,10 @@ export default function Hero() {
 
       {/* ============================================================== */}
       {/* LAYER 3: FOREGROUND CONTROLS (Links, Roles, Looking for, CTA)  */}
+      {/* Extra bottom padding keeps "View projects" cleanly above the   */}
+      {/* floating bottom-left RAG robot launcher.                       */}
       {/* ============================================================== */}
-      <div className="relative z-30 max-w-7xl mx-auto w-full pt-4 sm:pt-6 pb-2">
+      <div className="relative z-30 max-w-7xl mx-auto w-full pt-2 sm:pt-4 pb-16 sm:pb-20">
         <div className="flex flex-col items-start gap-3 sm:gap-3.5 max-w-xl xl:max-w-2xl">
           
           {/* Row 1: Profile Pill Links */}

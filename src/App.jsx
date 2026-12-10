@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, Suspense, lazy } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Studies from './components/Studies'
@@ -8,6 +8,8 @@ import LinkedInGames from './components/LinkedInGames'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { initSmoothScroll } from './utils/smoothScroll'
+
+const RagChatbot = lazy(() => import('./components/RagChatbot'))
 
 export default function App() {
   // Initialize Lenis smooth scroll
@@ -30,6 +32,9 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Suspense fallback={null}>
+        <RagChatbot />
+      </Suspense>
     </div>
   )
 }
