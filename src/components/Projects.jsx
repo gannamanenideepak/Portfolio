@@ -3,6 +3,19 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { projectsData, skillsData } from '../data/portfolioData'
 import ResearchPublication from './ResearchPublication'
 import { ExternalLink, Github, Sparkles, BrainCircuit, Code2 } from 'lucide-react'
+import McPanel from './mc/McPanel'
+import McButton from './mc/McButton'
+import McSlot from './mc/McSlot'
+import McTag from './mc/McTag'
+import McTooltip from './mc/McTooltip'
+
+const DOMAIN_RARITY = {
+  'AI / GenAI': 'epic',
+  Cloud: 'rare',
+  'Full-Stack': 'uncommon',
+  'ML & Vision': 'legendary',
+  'Data & BI': 'redstone',
+}
 
 export default function Projects() {
   const prefersReducedMotion = useReducedMotion()
@@ -13,7 +26,6 @@ export default function Projects() {
 
   const domainIcons = [Sparkles, BrainCircuit, Code2]
 
-  // Pause marquee when off-screen to preserve CPU & buttery smoothness
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -29,18 +41,17 @@ export default function Projects() {
   const row1Base = projectsData.slice(0, 5)
   const row2Base = projectsData.slice(5)
 
-  // Duplicate 3x for seamless infinite looping
   const row1Projects = [...row1Base, ...row1Base, ...row1Base]
   const row2Projects = [...row2Base, ...row2Base, ...row2Base]
 
   const renderProjectCard = (project, idx, keyPrefix) => (
     <article
       key={`${keyPrefix}-${project.id}-${idx}`}
-      className="w-[330px] sm:w-[400px] lg:w-[430px] h-[545px] sm:h-[555px] shrink-0 warm-card rounded-2xl flex flex-col justify-between overflow-hidden group shadow-sm hover:shadow-md transition-all select-none"
+      className="w-[330px] sm:w-[400px] lg:w-[430px] h-[555px] shrink-0 bg-[#C6C6C6] text-[#1E1E1E] border-[3px] border-[#1E1E1E] shadow-[inset_3px_3px_0px_#FFFFFF,inset_-3px_-3px_0px_#555555,4px_4px_0px_rgba(0,0,0,0.45)] flex flex-col justify-between overflow-hidden group transition-transform duration-150 hover:-translate-y-1 select-none"
     >
       <div className="flex flex-col flex-1 min-h-0">
-        {/* Top Media Area: Ready for real project screenshots */}
-        <div className="relative h-[160px] sm:h-[175px] w-full shrink-0 overflow-hidden bg-[#FBEED2] border-b border-[#AA817E]/50 flex items-center justify-center">
+        {/* Top Media Slot */}
+        <div className="relative h-[165px] sm:h-[175px] w-full shrink-0 overflow-hidden bg-[#141414] border-b-[3px] border-[#1E1E1E] flex items-center justify-center">
           {project.hasRealScreenshot && project.thumbnail ? (
             <img
               src={project.thumbnail}
@@ -48,96 +59,96 @@ export default function Projects() {
               width={860}
               height={350}
               loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#FCCEAB]/25">
-              <span className="text-[11px] font-mono text-[#504027]/60 tracking-wider">
+            <div className="w-full h-full flex items-center justify-center p-4 text-center bg-[#2D2D34]">
+              <span className="text-[11px] font-mono text-[#C6C6C6]">
                 [Screenshot Slot — {project.title}]
               </span>
             </div>
           )}
 
-          {/* Domain Badge */}
-          <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#FBEED2] text-[#504027] border border-[#AA817E]/60 shadow-xs">
-            {project.category}
+          <div className="absolute top-2.5 right-2.5">
+            <McTag rarity={DOMAIN_RARITY[project.category] || 'common'}>
+              {project.category}
+            </McTag>
           </div>
         </div>
 
-        {/* Complete Self-Contained Card Content */}
+        {/* Complete Card Content */}
         <div className="p-4 sm:px-5 sm:py-4 flex flex-col flex-1 justify-between min-h-0">
           <div>
-            <h3 className="font-serif font-bold text-lg text-[#504027] leading-snug">
-              {project.title}
-            </h3>
-            <p className="text-[11px] font-mono text-[#504027]/75 mt-0.5">
+            <McTooltip title={project.title} subtitle={`${project.category} · ${project.subtitle}`}>
+              <h3 className="font-pixel text-sm sm:text-base text-[#1E1E1E] leading-snug cursor-help">
+                {project.title}
+              </h3>
+            </McTooltip>
+            <p className="text-[11px] font-mono text-[#373737] mt-0.5">
               {project.subtitle}
             </p>
 
-            {/* Key Highlight / Metric */}
             {project.metric && (
-              <p className="mt-2 px-2.5 py-1.5 rounded-lg bg-[#FBEED2]/80 border border-[#AA817E]/30 text-[11px] font-medium text-[#504027] leading-snug">
+              <p className="mt-2 px-2.5 py-1.5 bg-[#D8D8D8] border-2 border-[#555555] text-[11px] font-mono font-semibold text-[#1E1E1E] leading-snug">
                 {project.metric}
               </p>
             )}
 
-            {/* Short Complete Summary */}
-            <ul className="mt-2 space-y-1 text-xs text-[#504027]/90 leading-relaxed">
+            <ul className="mt-2 space-y-1 text-xs text-[#1E1E1E] leading-relaxed">
               {project.bullets.slice(0, 2).map((bullet, bIdx) => (
                 <li key={bIdx} className="flex items-start gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#A19D70] mt-1.5 shrink-0" />
+                  <span className="text-[#3F7024] font-bold mt-0.5 shrink-0">▪</span>
                   <span className="line-clamp-2">{bullet}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Complete Tech Stack Chips */}
-          <div className="mt-2.5 pt-2.5 pb-1 border-t border-[#AA817E]/25">
-            <div className="flex flex-wrap gap-1.5">
+          {/* Tech Stack as Inventory Slots */}
+          <div className="mt-2.5 pt-2.5 pb-1 border-t-2 border-[#8B8B8B]">
+            <div className="flex flex-wrap gap-1">
               {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-[#FBEED2] text-[#504027] border border-[#AA817E]/35"
-                >
+                <McSlot key={tech} className="px-2 py-0.5 text-[10px]">
                   {tech}
-                </span>
+                </McSlot>
               ))}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Card Footer: Direct GitHub Repo & Live Demo buttons (whichever exist) */}
-      {(project.githubUrl || project.liveUrl) ? (
-        <div className="px-4 sm:px-5 py-3 border-t border-[#AA817E]/40 bg-[#FBEED2]/70 flex items-center gap-2.5 shrink-0">
+      {/* Footer Action Buttons */}
+      {project.githubUrl || project.liveUrl ? (
+        <div className="px-4 sm:px-5 py-2.5 border-t-[3px] border-[#555555] bg-[#A8A8A8] flex items-center gap-2.5 shrink-0">
           {project.githubUrl && (
-            <a
+            <McButton
+              variant="stone"
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FCCEAB] hover:bg-[#504027] text-[#504027] hover:text-[#FBEED2] border border-[#AA817E]/60 transition-colors text-xs font-mono font-semibold"
+              className="flex-1 py-1.5 min-h-[40px] text-[11px]"
               aria-label={`GitHub repo for ${project.title}`}
             >
               <Github className="w-3.5 h-3.5" />
               <span>GitHub Repo</span>
-            </a>
+            </McButton>
           )}
           {project.liveUrl && (
-            <a
+            <McButton
+              variant="emerald"
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#504027] text-[#FBEED2] hover:bg-[#504027]/85 transition-colors text-xs font-mono font-semibold"
+              className="flex-1 py-1.5 min-h-[40px] text-[11px]"
               aria-label={`Live demo for ${project.title}`}
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Live Demo</span>
-            </a>
+            </McButton>
           )}
         </div>
       ) : (
-        <div className="px-4 sm:px-5 py-3 border-t border-[#AA817E]/40 bg-[#FBEED2]/70 flex items-center justify-between text-[11px] font-mono text-[#504027]/70 shrink-0">
+        <div className="px-4 sm:px-5 py-2.5 border-t-[3px] border-[#555555] bg-[#A8A8A8] flex items-center justify-between text-[11px] font-mono text-[#1E1E1E] shrink-0">
           <span>Domain: {project.category}</span>
           <span>Architecture Case Study</span>
         </div>
@@ -149,21 +160,21 @@ export default function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="py-16 sm:py-20 border-t border-[#AA817E]/30 bg-[#FCCEAB]/20 overflow-hidden"
+      className="py-16 sm:py-20 bg-[#1E1E24] border-t-4 border-[#141414] overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         {/* Research & Paper Publication Feature */}
         <ResearchPublication />
 
-        {/* Section Header for Standard Projects */}
-        <div className="pt-8 border-t border-[#AA817E]/30">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#A19D70]">
+        {/* Section Header */}
+        <div className="pt-8 border-t-2 border-[#373737]">
+          <span className="text-xs font-pixel uppercase tracking-wider text-[#17DD62]">
             03 / Selected Works
           </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-black text-[#504027] mt-1">
-            Projects & Systems
+          <h2 className="text-2xl sm:text-4xl font-pixel text-[#FFFFFF] mt-2 drop-shadow-[3px_3px_0px_#141414]">
+            Projects &amp; Systems
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#504027]/90 max-w-2xl">
+          <p className="mt-2 text-sm sm:text-base text-[#D8D8D8] max-w-2xl">
             9 real-world systems spanning multi-agent AI voice loops, AWS serverless cloud backends, computer vision, and sports/business data intelligence.
           </p>
         </div>
@@ -177,38 +188,32 @@ export default function Projects() {
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
       >
-        {/* Row 1: 5 projects scrolling LEFT */}
         <div className="overflow-x-hidden py-3">
           <div
             className="animate-marquee-projects-left flex gap-5 px-4"
-            style={{
-              animationPlayState: isVisible && !isPaused ? 'running' : 'paused',
-            }}
+            style={{ animationPlayState: isVisible && !isPaused ? 'running' : 'paused' }}
           >
             {row1Projects.map((project, idx) => renderProjectCard(project, idx, 'r1'))}
           </div>
         </div>
 
-        {/* Row 2: 5 projects scrolling RIGHT */}
         <div className="overflow-x-hidden py-3">
           <div
             className="animate-marquee-projects-right flex gap-5 px-4"
-            style={{
-              animationPlayState: isVisible && !isPaused ? 'running' : 'paused',
-            }}
+            style={{ animationPlayState: isVisible && !isPaused ? 'running' : 'paused' }}
           >
             {row2Projects.map((project, idx) => renderProjectCard(project, idx, 'r2'))}
           </div>
         </div>
       </div>
 
-      {/* Interactive Animated Skills Matrix */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-12 border-t border-[#AA817E]/30">
+      {/* 3 Chest Panels: Skills Grouped by Domain */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-12 border-t-2 border-[#373737]">
         <div className="mb-8">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#A19D70]">
-            Full Stack of Tools & Technologies
+          <span className="text-xs font-pixel uppercase tracking-wider text-[#FCEE4B]">
+            Full Stack of Tools &amp; Technologies
           </span>
-          <h3 className="text-2xl sm:text-3xl font-serif font-black text-[#504027] mt-1">
+          <h3 className="text-xl sm:text-3xl font-pixel text-[#FFFFFF] mt-2">
             Skills Grouped by Domain
           </h3>
         </div>
@@ -220,91 +225,51 @@ export default function Projects() {
             return (
               <motion.div
                 key={group.category}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: gIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={prefersReducedMotion ? undefined : { y: -6 }}
+                transition={{ duration: 0.4, delay: gIdx * 0.1 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
                 onMouseEnter={() => setHoveredDomain(group.category)}
                 onMouseLeave={() => setHoveredDomain(null)}
-                className="relative warm-card rounded-2xl p-6 overflow-hidden flex flex-col justify-between group"
               >
-                {/* Animated Rotating Corner Ring */}
-                <svg
-                  aria-hidden="true"
-                  className={`absolute -right-8 -top-8 w-28 h-28 text-[#AA817E]/25 pointer-events-none ${
-                    prefersReducedMotion ? '' : 'animate-spin-slow'
-                  }`}
-                  viewBox="0 0 100 100"
-                  fill="none"
-                >
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="42"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeDasharray="5 7"
-                  />
-                </svg>
-
-                <div>
-                  {/* Card Header */}
-                  <div className="flex items-start gap-2.5 mb-4 relative z-10">
-                    <motion.div
-                      animate={
-                        isHovered && !prefersReducedMotion
-                          ? { rotate: [0, -8, 8, 0], scale: 1.08 }
-                          : { rotate: 0, scale: 1 }
-                      }
-                      transition={{ duration: 0.45 }}
-                      className="w-9 h-9 rounded-xl bg-[#FBEED2] border border-[#AA817E]/60 flex items-center justify-center text-[#504027] shrink-0 shadow-xs"
-                    >
-                      <Icon className="w-4 h-4 text-[#A19D70]" />
-                    </motion.div>
-                    <div>
-                      <h4 className="font-serif font-bold text-base sm:text-lg text-[#504027] leading-tight">
-                        {group.category}
-                      </h4>
-                      {group.tagline && (
-                        <p className="text-[11px] font-mono text-[#504027]/70 mt-0.5">
-                          {group.tagline}
-                        </p>
-                      )}
+                <McPanel variant="plank" className="p-5 sm:p-6 h-full flex flex-col justify-between relative overflow-hidden">
+                  {/* Chest Lid & Latch Accent */}
+                  <div className="flex items-center justify-between pb-3 mb-4 border-b-[3px] border-[#3F2D17]">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 bg-[#3F2D17] border-2 border-[#1E1E1E] flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 text-[#FCEE4B]" />
+                      </div>
+                      <div>
+                        <h4 className="font-pixel text-sm sm:text-base text-[#1E1E1E] leading-tight">
+                          {group.category}
+                        </h4>
+                        {group.tagline && (
+                          <p className="text-[11px] font-mono text-[#3F2D17] mt-0.5">
+                            {group.tagline}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Animated Accent Progress Bar */}
-                  <div className="w-full h-0.5 bg-[#AA817E]/25 rounded-full mb-4 overflow-hidden">
-                    <motion.div
-                      initial={{ width: '35%' }}
-                      animate={{ width: isHovered ? '100%' : '35%' }}
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                      className="h-full bg-[#504027] rounded-full"
+                    {/* Pixel Chest Latch */}
+                    <div
+                      className={`w-4 h-5 bg-[#C6C6C6] border-2 border-[#1E1E1E] transition-transform duration-200 ${
+                        isHovered && !prefersReducedMotion ? '-translate-y-1' : ''
+                      }`}
+                      aria-hidden="true"
                     />
                   </div>
 
-                  {/* Interactive Staggered Skill Pills */}
-                  <div className="flex flex-wrap gap-1.5 relative z-10">
-                    {group.skills.map((s, sIdx) => (
-                      <motion.span
-                        key={s}
-                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true, amount: 0.1 }}
-                        transition={{ duration: 0.25, delay: Math.min(sIdx * 0.02, 0.35) }}
-                        whileHover={
-                          prefersReducedMotion
-                            ? undefined
-                            : { scale: 1.06, y: -2 }
-                        }
-                        className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#FBEED2] hover:bg-[#504027] text-[#504027] hover:text-[#FBEED2] border border-[#AA817E]/45 transition-colors cursor-default shadow-xs"
-                      >
+                  {/* Skill Slots */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.skills.map((s) => (
+                      <McSlot key={s} className="px-2.5 py-1 text-xs">
                         {s}
-                      </motion.span>
+                      </McSlot>
                     ))}
                   </div>
-                </div>
+                </McPanel>
               </motion.div>
             )
           })}

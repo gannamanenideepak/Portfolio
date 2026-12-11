@@ -2,13 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Self-hosted Archivo Black Display Font */
+/* Self-hosted Pixel & Body Fonts */
 @font-face {
-  font-family: 'Archivo Black';
+  font-family: 'Silkscreen';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/ArchivoBlack.woff2') format('woff2');
+  src: url('/fonts/Silkscreen-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Silkscreen-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/PressStart2P.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Inter-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
 }
 
 /* Base smooth scroll settings */
@@ -28,23 +68,86 @@ html.lenis, html.lenis body {
   overflow: hidden;
 }
 
+/* Hide default OS cursor on desktop so pixel sword cursor takes over */
+@media (pointer: fine) {
+  html, body, a, button, input {
+    cursor: none !important;
+  }
+}
+
+/* Crisp pixelated rendering for SVGs and pixel art */
+.pixelated {
+  image-rendering: pixelated;
+}
+
 /* Accessible focus outline */
 :focus-visible {
-  outline: 2px solid #504027;
+  outline: 3px solid #4AEDD9;
   outline-offset: 2px;
 }
 
-/* Warm card styling with soft brown shadow, zero blur */
-.warm-card {
-  background-color: #FCCEAB;
-  border: 1px solid #AA817E;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+/* ============================================================== */
+/* ORIGINAL PROCEDURAL BLOCK TEXTURES (CSS / SVG only)            */
+/* ============================================================== */
+.mc-tex-grass {
+  background-color: #5D9B3B;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%235D9B3B'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%2376BA4E'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%2376BA4E'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%233F7024'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%233F7024'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%234F8830'/%3E%3C/svg%3E");
 }
 
-.warm-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -6px rgba(80, 64, 39, 0.16);
+.mc-tex-dirt {
+  background-color: #866043;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23866043'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%23593D29'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%239F7452'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23593D29'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%239F7452'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%236B4B33'/%3E%3C/svg%3E");
+}
+
+.mc-tex-stone {
+  background-color: #7E7E7E;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 12 12'%3E%3Crect width='12' height='12' fill='%237E7E7E'/%3E%3Crect x='0' y='0' width='6' height='3' fill='%238A8A8A'/%3E%3Crect x='6' y='3' width='6' height='3' fill='%23707070'/%3E%3Crect x='2' y='7' width='5' height='2' fill='%23686868'/%3E%3Crect x='8' y='9' width='3' height='2' fill='%23909090'/%3E%3C/svg%3E");
+}
+
+.mc-tex-plank {
+  background-color: #B8945F;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 16 8'%3E%3Crect width='16' height='8' fill='%23B8945F'/%3E%3Crect x='0' y='3' width='16' height='1' fill='%237E6038'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%237E6038'/%3E%3Crect x='7' y='0' width='1' height='3' fill='%237E6038'/%3E%3Crect x='13' y='4' width='1' height='3' fill='%237E6038'/%3E%3Crect x='2' y='1' width='3' height='1' fill='%23D4B483'/%3E%3Crect x='9' y='5' width='3' height='1' fill='%23D4B483'/%3E%3C/svg%3E");
+}
+
+.mc-tex-obsidian {
+  background-color: #1B1726;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%231B1726'/%3E%3Crect x='1' y='1' width='2' height='2' fill='%2328203B'/%3E%3Crect x='6' y='4' width='2' height='2' fill='%23120E1B'/%3E%3Crect x='3' y='7' width='2' height='1' fill='%2333294A'/%3E%3C/svg%3E");
+}
+
+.mc-tex-bedrock {
+  background-color: #141414;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23141414'/%3E%3Crect x='0' y='0' width='3' height='2' fill='%23292929'/%3E%3Crect x='4' y='2' width='3' height='2' fill='%230B0B0B'/%3E%3Crect x='1' y='5' width='4' height='2' fill='%23333333'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%23222222'/%3E%3C/svg%3E");
+}
+
+/* Minecraft inventory-style beveled panel (replaces .warm-card) */
+.mc-panel {
+  background-color: #C6C6C6;
+  color: #1E1E1E;
+  border: 3px solid #1E1E1E;
+  box-shadow:
+    inset 3px 3px 0px #FFFFFF,
+    inset -3px -3px 0px #555555,
+    4px 4px 0px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s steps(3);
+}
+
+.mc-panel:hover {
+  transform: translateY(-3px);
+}
+
+.mc-panel-dark {
+  background-color: #2D2D34;
+  color: #F5F5F5;
+  border: 3px solid #141414;
+  box-shadow:
+    inset 3px 3px 0px #4C4C58,
+    inset -3px -3px 0px #141414,
+    4px 4px 0px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s steps(3);
+}
+
+.mc-panel-dark:hover {
+  transform: translateY(-3px);
 }
 
 /* Marquee infinite scroll keyframes using purely transform */
@@ -101,246 +204,105 @@ html.lenis, html.lenis body {
   will-change: transform;
 }
 
-@keyframes slowSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes slowSpinReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-/* Typewriter blinking cursor */
 @keyframes blinkCursor {
-  0%, 45% {
-    opacity: 1;
-  }
-  50%, 95% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-/* Organic floating keyframes for background elements */
-@keyframes floatSlow1 {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(6deg);
-  }
-}
-
-@keyframes floatSlow2 {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(18px) rotate(-8deg);
-  }
-}
-
-@keyframes floatSlow3 {
-  0%, 100% {
-    transform: translate(0px, 0px) rotate(0deg);
-  }
-  33% {
-    transform: translate(12px, -10px) rotate(4deg);
-  }
-  66% {
-    transform: translate(-8px, 12px) rotate(-5deg);
-  }
-}
-
-@keyframes pulseSoft {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.03);
-    opacity: 1;
-  }
-}
-
-.animate-spin-slow {
-  animation: slowSpin 60s linear infinite;
-  will-change: transform;
-}
-
-.animate-spin-reverse-slow {
-  animation: slowSpinReverse 75s linear infinite;
-  will-change: transform;
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 .animate-blink {
   animation: blinkCursor 0.85s infinite;
 }
 
-.animate-float-1 {
-  animation: floatSlow1 7s ease-in-out infinite;
-  will-change: transform;
+@keyframes cloudDrift {
+  0% { transform: translateX(-15%); }
+  100% { transform: translateX(115vw); }
 }
 
-.animate-float-2 {
-  animation: floatSlow2 9s ease-in-out infinite;
-  will-change: transform;
+.animate-cloud-slow {
+  animation: cloudDrift 65s linear infinite;
 }
 
-.animate-float-3 {
-  animation: floatSlow3 12s ease-in-out infinite;
-  will-change: transform;
+.animate-cloud-mid {
+  animation: cloudDrift 45s linear infinite;
 }
 
-.animate-pulse-soft {
-  animation: pulseSoft 6s ease-in-out infinite;
-  will-change: transform, opacity;
+@keyframes torchFlicker {
+  0%, 100% { transform: scaleY(1); opacity: 0.95; }
+  25% { transform: scaleY(1.12); opacity: 1; }
+  50% { transform: scaleY(0.92); opacity: 0.85; }
+  75% { transform: scaleY(1.06); opacity: 1; }
 }
 
-/* Autonomous agent cursor movement */
-@keyframes agentCursorMove1 {
-  0% {
-    transform: translate(62vw, 16vh);
-  }
-  25% {
-    transform: translate(76vw, 30vh);
-  }
-  50% {
-    transform: translate(55vw, 44vh);
-  }
-  75% {
-    transform: translate(70vw, 20vh);
-  }
-  100% {
-    transform: translate(62vw, 16vh);
-  }
+.animate-torch {
+  animation: torchFlicker 0.9s steps(3) infinite;
 }
 
-@keyframes agentCursorMove2 {
-  0% {
-    transform: translate(40vw, 58vh);
-  }
-  30% {
-    transform: translate(28vw, 38vh);
-  }
-  65% {
-    transform: translate(48vw, 52vh);
-  }
-  85% {
-    transform: translate(36vw, 68vh);
-  }
-  100% {
-    transform: translate(40vw, 58vh);
-  }
+/* Hide scrollbars cleanly for internal station scroll boxes */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-@keyframes cursorClickPulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  48% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(0.85);
-  }
-  52% {
-    transform: scale(1);
-  }
+/* CSS steps() character & puppy walk cycles */
+@keyframes limbSwing {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
 }
 
-@keyframes rippleEffect {
-  0% {
-    transform: scale(0.3);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
+@keyframes limbSwingReverse {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-22deg); }
 }
 
-.animate-agent-1 {
-  animation: agentCursorMove1 22s ease-in-out infinite;
-  will-change: transform;
+@keyframes idleBreath {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
 }
 
-.animate-agent-2 {
-  animation: agentCursorMove2 26s ease-in-out infinite;
-  will-change: transform;
+@keyframes tailWag {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(22deg); }
 }
 
-.animate-cursor-pulse {
-  animation: cursorClickPulse 6s ease-in-out infinite;
+@keyframes wingFlap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(-0.6); }
 }
 
-.animate-ripple {
-  animation: rippleEffect 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.mc-walk-leg-a {
+  animation: limbSwing 0.36s steps(2) infinite;
+  transform-origin: top center;
 }
 
-@keyframes agentCursorMove3 {
-  0% {
-    transform: translate(14vw, 24vh);
-  }
-  33% {
-    transform: translate(26vw, 12vh);
-  }
-  66% {
-    transform: translate(18vw, 38vh);
-  }
-  100% {
-    transform: translate(14vw, 24vh);
-  }
+.mc-walk-leg-b {
+  animation: limbSwingReverse 0.36s steps(2) infinite;
+  transform-origin: top center;
 }
 
-@keyframes sonarExpand {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.45;
-  }
-  100% {
-    transform: scale(1.38);
-    opacity: 0;
-  }
+.mc-idle-bob {
+  animation: idleBreath 1.8s steps(2) infinite;
 }
 
-@keyframes dashFlow {
-  to {
-    stroke-dashoffset: -48;
-  }
+.mc-tail-wag {
+  animation: tailWag 0.55s steps(2) infinite;
+  transform-origin: left center;
 }
 
-.animate-agent-3 {
-  animation: agentCursorMove3 20s ease-in-out infinite;
-  will-change: transform;
+.mc-tail-wag-fast {
+  animation: tailWag 0.22s steps(2) infinite;
+  transform-origin: left center;
 }
 
-.animate-sonar-1 {
-  animation: sonarExpand 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  will-change: transform, opacity;
+.mc-wing-flap {
+  animation: wingFlap 0.4s steps(2) infinite;
+  transform-origin: center;
 }
 
-.animate-sonar-2 {
-  animation: sonarExpand 5.5s cubic-bezier(0.16, 1, 0.3, 1) 2.75s infinite;
-  will-change: transform, opacity;
-}
-
-.animate-dash-flow {
-  animation: dashFlow 3s linear infinite;
-}
-
-/* Pause animation on hover */
+/* Pause marquee animation on hover */
 .marquee-container:hover .animate-marquee-left,
 .marquee-container:hover .animate-marquee-right,
 .marquee-container:hover .animate-marquee-projects-left,

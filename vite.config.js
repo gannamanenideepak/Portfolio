@@ -8,7 +8,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'gsap-vendor': ['gsap', 'gsap/ScrollTrigger'],
           'framer-vendor': ['framer-motion'],
           'lenis-vendor': ['lenis'],
           'lucide-vendor': ['lucide-react']
