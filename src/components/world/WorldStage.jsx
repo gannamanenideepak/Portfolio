@@ -12,20 +12,27 @@ const BIRDS = [
 ]
 
 const STARS = [
-  { left: '8%', top: '10%', size: 3 },
-  { left: '16%', top: '22%', size: 2 },
-  { left: '25%', top: '14%', size: 3 },
-  { left: '36%', top: '8%', size: 2 },
-  { left: '48%', top: '19%', size: 3 },
-  { left: '58%', top: '11%', size: 2 },
-  { left: '67%', top: '24%', size: 3 },
-  { left: '78%', top: '15%', size: 2 },
-  { left: '86%', top: '9%', size: 3 },
-  { left: '93%', top: '21%', size: 2 },
+  { left: '6%', top: '8%', size: 3, tint: '#FFFFFF' },
+  { left: '14%', top: '21%', size: 2, tint: '#C8E4FF' },
+  { left: '22%', top: '12%', size: 3, tint: '#FFF8B0' },
+  { left: '31%', top: '6%', size: 2, tint: '#FFFFFF' },
+  { left: '40%', top: '18%', size: 3, tint: '#C8E4FF' },
+  { left: '49%', top: '10%', size: 2, tint: '#FFFFFF' },
+  { left: '57%', top: '23%', size: 3, tint: '#FFF8B0' },
+  { left: '65%', top: '11%', size: 2, tint: '#FFFFFF' },
+  { left: '73%', top: '19%', size: 3, tint: '#C8E4FF' },
+  { left: '82%', top: '8%', size: 2, tint: '#FFFFFF' },
+  { left: '89%', top: '17%', size: 3, tint: '#FFF8B0' },
+  { left: '95%', top: '12%', size: 2, tint: '#FFFFFF' },
+  { left: '11%', top: '30%', size: 2, tint: '#C8E4FF' },
+  { left: '29%', top: '28%', size: 2, tint: '#FFFFFF' },
+  { left: '45%', top: '32%', size: 2, tint: '#FFF8B0' },
+  { left: '62%', top: '34%', size: 2, tint: '#FFFFFF' },
+  { left: '79%', top: '29%', size: 2, tint: '#C8E4FF' },
+  { left: '91%', top: '31%', size: 2, tint: '#FFFFFF' },
 ]
 
 export default function WorldStage({
-  progress,
   facing,
   isWalking,
   walkSpeed,
@@ -46,16 +53,12 @@ export default function WorldStage({
     setTimeout(() => setSunBurst(false), 1200)
   }
 
-  // 3 Parallax Hill Offsets + 1000vw World Track
-  const hillsFarX = prefersReducedMotion ? 0 : -(progress * 12)
-  const hillsMidX = prefersReducedMotion ? 0 : -(progress * 26)
-  const hillsNearX = prefersReducedMotion ? 0 : -(progress * 44)
-  const worldTrackX = -(progress * 100)
-
   return (
     <div
-      className={`fixed inset-0 w-full h-screen overflow-hidden transition-colors duration-700 ${
-        isNight ? 'bg-[#0D1120]' : 'bg-[#78A7FF]'
+      className={`fixed inset-0 w-full h-svh overflow-hidden transition-colors duration-700 ${
+        isNight
+          ? 'bg-gradient-to-b from-[#060918] via-[#0F1736] to-[#1D2B53]'
+          : 'bg-gradient-to-b from-[#4B8BF4] via-[#78B2FF] to-[#C8E4FF]'
       }`}
     >
       {/* NIGHT STARS */}
@@ -64,13 +67,14 @@ export default function WorldStage({
           {STARS.map((s, idx) => (
             <div
               key={idx}
-              className={`absolute bg-[#FFFFFF] ${!prefersReducedMotion ? 'animate-pulse' : ''}`}
+              className={`absolute ${!prefersReducedMotion ? 'animate-pulse' : ''}`}
               style={{
                 left: s.left,
                 top: s.top,
                 width: `${s.size}px`,
                 height: `${s.size}px`,
-                animationDelay: `${idx * 0.3}s`,
+                backgroundColor: s.tint,
+                animationDelay: `${idx * 0.25}s`,
               }}
             />
           ))}
@@ -136,8 +140,8 @@ export default function WorldStage({
         title="Click the sky!"
         className={`absolute top-14 right-6 sm:top-16 sm:right-14 z-10 w-12 h-12 sm:w-16 sm:h-16 transition-all duration-700 cursor-pointer ${
           isNight
-            ? 'bg-[#E5E5E5] border-4 border-[#FFFFFF] shadow-[3px_3px_0px_rgba(0,0,0,0.4)]'
-            : 'bg-[#FCEE4B] border-4 border-[#FFF8B0] shadow-[3px_3px_0px_rgba(0,0,0,0.2)]'
+            ? 'bg-[#E5E5E5] border-4 border-[#FFFFFF] shadow-[0_0_24px_rgba(200,228,255,0.4),3px_3px_0px_rgba(0,0,0,0.4)]'
+            : 'bg-[#FCEE4B] border-4 border-[#FFF8B0] shadow-[0_0_28px_rgba(252,238,75,0.55),3px_3px_0px_rgba(0,0,0,0.2)]'
         } ${sunBurst ? 'scale-125' : 'hover:scale-105'}`}
       />
 
@@ -150,8 +154,12 @@ export default function WorldStage({
       {/* PARALLAX HILLS LAYER 1 (FAR — Desaturated + Small Tree Silhouettes) */}
       <div
         aria-hidden="true"
-        className="absolute bottom-14 left-0 h-36 sm:h-44 w-[240vw] pointer-events-none z-0 flex items-end"
-        style={{ transform: `translate3d(${hillsFarX}vw, 0, 0)` }}
+        className="absolute bottom-14 left-0 h-36 sm:h-44 w-[240vw] pointer-events-none z-0 flex items-end will-change-transform"
+        style={{
+          transform: prefersReducedMotion
+            ? 'translate3d(0, 0, 0)'
+            : 'translate3d(calc(var(--world-progress, 0) * -12vw), 0, 0)',
+        }}
       >
         {Array.from({ length: 12 }).map((_, i) => (
           <div
@@ -175,8 +183,12 @@ export default function WorldStage({
       {/* PARALLAX HILLS LAYER 2 (MID — Stepped Pixel Edges) */}
       <div
         aria-hidden="true"
-        className="absolute bottom-14 left-0 h-28 sm:h-32 w-[380vw] pointer-events-none z-0 flex items-end"
-        style={{ transform: `translate3d(${hillsMidX}vw, 0, 0)` }}
+        className="absolute bottom-14 left-0 h-28 sm:h-32 w-[380vw] pointer-events-none z-0 flex items-end will-change-transform"
+        style={{
+          transform: prefersReducedMotion
+            ? 'translate3d(0, 0, 0)'
+            : 'translate3d(calc(var(--world-progress, 0) * -26vw), 0, 0)',
+        }}
       >
         {Array.from({ length: 19 }).map((_, i) => (
           <div
@@ -192,8 +204,12 @@ export default function WorldStage({
       {/* PARALLAX HILLS LAYER 3 (NEAR — Sharpest & Fastest) */}
       <div
         aria-hidden="true"
-        className="absolute bottom-14 left-0 h-16 sm:h-20 w-[560vw] pointer-events-none z-0 flex items-end"
-        style={{ transform: `translate3d(${hillsNearX}vw, 0, 0)` }}
+        className="absolute bottom-14 left-0 h-16 sm:h-20 w-[560vw] pointer-events-none z-0 flex items-end will-change-transform"
+        style={{
+          transform: prefersReducedMotion
+            ? 'translate3d(0, 0, 0)'
+            : 'translate3d(calc(var(--world-progress, 0) * -44vw), 0, 0)',
+        }}
       >
         {Array.from({ length: 28 }).map((_, i) => (
           <div
@@ -225,10 +241,9 @@ export default function WorldStage({
 
       {/* WORLD 1000vw TRACK */}
       <div
-        className="relative h-full w-[1000vw] flex z-10"
+        className="relative h-full w-[1000vw] flex z-10 will-change-transform"
         style={{
-          transform: `translate3d(${worldTrackX}vw, 0, 0)`,
-          transition: prefersReducedMotion ? 'none' : 'transform 0.04s linear',
+          transform: 'translate3d(calc(var(--world-progress, 0) * -100vw), 0, 0)',
         }}
       >
         {/* Upgraded Pixel Trees, Flowers, Hay Bales, Ponds, Lanterns, Rocks */}
@@ -275,6 +290,7 @@ export default function WorldStage({
           <PixelPuppy
             facing={facing}
             isWalking={isWalking}
+            walkSpeed={walkSpeed}
             timeMode={timeMode}
             hasOpenedChat={hasOpenedChat}
             isThinking={isChatThinking}

@@ -10,7 +10,7 @@ export default function SkillsStation() {
   return (
     <section
       id="skills"
-      className="w-[100vw] h-screen shrink-0 pt-14 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
+      className="w-[100vw] h-svh shrink-0 pt-14 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
     >
       <div className="max-w-6xl w-full max-h-[calc(100vh-215px)] sm:max-h-[calc(100vh-120px)] overflow-y-auto sm:overflow-visible no-scrollbar bg-[#B8945F] border-[3px] border-[#3F2D17] shadow-[inset_3px_3px_0px_#E2C596,inset_-3px_-3px_0px_#6E512B,4px_4px_0px_rgba(0,0,0,0.45)] flex flex-col" data-lenis-prevent>
         <div className="bg-[#4D361E] px-4 py-2 border-b-[3px] border-[#3F2D17] flex items-center justify-between gap-2">

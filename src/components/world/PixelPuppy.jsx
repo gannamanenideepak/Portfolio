@@ -4,6 +4,7 @@ import React from 'react'
 export default function PixelPuppy({
   facing = 'right',
   isWalking = false,
+  walkSpeed = 1,
   timeMode = 'day',
   hasOpenedChat = false,
   isThinking = false,
@@ -11,6 +12,10 @@ export default function PixelPuppy({
   prefersReducedMotion = false,
 }) {
   const isSleeping = timeMode === 'night' && !isWalking && !isThinking
+  const walkStyle =
+    isWalking && !prefersReducedMotion
+      ? { animationDuration: `${0.36 / Math.max(0.8, walkSpeed)}s` }
+      : undefined
 
   return (
     <div className="relative flex flex-col items-center select-none">
@@ -40,7 +45,7 @@ export default function PixelPuppy({
         onClick={onClick}
         aria-label="Open Deepak's AI Puppy Assistant"
         title="Ask Deepak's Puppy (RAG Chatbot)"
-        className="p-1 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#4AEDD9] transition-transform hover:scale-105 active:translate-y-0.5"
+        className="p-1 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#4AEDD9] transition-transform duration-150 hover:scale-105 active:translate-y-0.5"
         style={{
           transform: facing === 'left' ? 'scaleX(-1)' : 'scaleX(1)',
         }}
@@ -79,10 +84,10 @@ export default function PixelPuppy({
             </>
           ) : (
             <>
-              <g className={isWalking && !prefersReducedMotion ? 'mc-walk-leg-a' : ''}>
+              <g className={isWalking && !prefersReducedMotion ? 'mc-walk-leg-a' : ''} style={walkStyle}>
                 <rect x="5" y="12" width="2" height="3" fill="#C6C6C6" />
               </g>
-              <g className={isWalking && !prefersReducedMotion ? 'mc-walk-leg-b' : ''}>
+              <g className={isWalking && !prefersReducedMotion ? 'mc-walk-leg-b' : ''} style={walkStyle}>
                 <rect x="10" y="12" width="2" height="3" fill="#C6C6C6" />
               </g>
             </>

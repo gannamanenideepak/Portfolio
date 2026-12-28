@@ -204,6 +204,19 @@ html.lenis, html.lenis body {
   will-change: transform;
 }
 
+.marquee-container:hover .animate-marquee-dsa-left,
+.marquee-container:hover .animate-marquee-dsa-right,
+.marquee-container:hover .animate-marquee-projects-left,
+.marquee-container:hover .animate-marquee-projects-right,
+.marquee-container:hover .animate-marquee-games {
+  animation-play-state: paused !important;
+}
+
+:focus-visible {
+  outline: 2px solid #FCEE4B;
+  outline-offset: 2px;
+}
+
 @keyframes blinkCursor {
   0%, 45% { opacity: 1; }
   50%, 95% { opacity: 0; }

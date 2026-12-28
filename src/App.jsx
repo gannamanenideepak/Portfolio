@@ -44,7 +44,6 @@ export default function App() {
   })
 
   const {
-    progress,
     activeStation,
     facing,
     isWalking,
@@ -73,8 +72,8 @@ export default function App() {
 
   return (
     <div className="relative font-sans selection:bg-[#4AEDD9] selection:text-[#141414]">
-      {/* Invisible Vertical Scroll Driver for 10 Stations (1000vh) */}
-      <div style={{ height: '1000vh' }} aria-hidden="true" />
+      {/* Invisible Vertical Scroll Driver for 10 Stations (1000svh) */}
+      <div style={{ height: '1000svh' }} aria-hidden="true" />
 
       <PixelCursor />
 
@@ -91,7 +90,6 @@ export default function App() {
       />
 
       <WorldStage
-        progress={progress}
         facing={facing}
         isWalking={isWalking}
         walkSpeed={walkSpeed}
@@ -119,7 +117,6 @@ export default function App() {
       </WorldStage>
 
       <BottomHotbar
-        progress={progress}
         activeStation={activeStation}
         onSelectStation={goToStation}
         onStep={scrollByStep}

@@ -12,7 +12,7 @@ export default function ResearchStation() {
   return (
     <section
       id="research"
-      className="w-[100vw] h-screen shrink-0 pt-14 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
+      className="w-[100vw] h-svh shrink-0 pt-14 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
     >
       <div className="max-w-6xl w-full max-h-[calc(100vh-215px)] sm:max-h-[calc(100vh-120px)] overflow-y-auto sm:overflow-visible no-scrollbar" data-lenis-prevent>
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">

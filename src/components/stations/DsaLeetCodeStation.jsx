@@ -47,7 +47,7 @@ export default function DsaLeetCodeStation({ isActive = false }) {
   return (
     <section
       id="dsa-github"
-      className="w-[100vw] h-screen shrink-0 pt-14 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
+      className="w-[100vw] h-svh shrink-0 pt-14 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
     >
       <div className="max-w-5xl w-full max-h-[calc(100vh-215px)] sm:max-h-[calc(100vh-120px)] overflow-y-auto sm:overflow-visible no-scrollbar bg-[#7E7E7E] border-[3px] border-[#1E1E1E] shadow-[inset_3px_3px_0px_#B5B5B5,inset_-3px_-3px_0px_#4A4A4A,4px_4px_0px_rgba(0,0,0,0.45)] flex flex-col" data-lenis-prevent>
         <div className="bg-[#2D2D34] px-4 py-2 border-b-[3px] border-[#141414] flex items-center justify-between gap-2">

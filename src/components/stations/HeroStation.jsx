@@ -61,7 +61,7 @@ export default function HeroStation({
   return (
     <section
       id="hero"
-      className="w-[100vw] h-screen shrink-0 pt-14 sm:pt-16 pb-48 sm:pb-24 px-3 sm:px-6 lg:px-10 flex flex-col justify-start"
+      className="w-[100vw] h-svh shrink-0 pt-14 sm:pt-16 pb-48 sm:pb-24 px-3 sm:px-6 lg:px-10 flex flex-col justify-start"
     >
       <div className="max-w-5xl mx-auto w-full flex flex-col items-start gap-1.5 sm:gap-3 mt-0.5 sm:mt-3 max-h-[calc(100vh-215px)] sm:max-h-none overflow-y-auto sm:overflow-visible no-scrollbar" data-lenis-prevent>
         {/* Hey, I'm */}

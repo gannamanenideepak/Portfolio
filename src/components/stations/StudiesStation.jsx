@@ -9,7 +9,7 @@ export default function StudiesStation({ timeMode = 'day' }) {
   return (
     <section
       id="studies"
-      className="w-[100vw] h-screen shrink-0 pt-14 sm:pt-16 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
+      className="w-[100vw] h-svh shrink-0 pt-14 sm:pt-16 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
     >
       {/* Village Wooden House Panel */}
       <div className="max-w-5xl w-full max-h-[calc(100vh-215px)] sm:max-h-[calc(100vh-148px)] bg-[#B8945F] border-[3px] border-[#3F2D17] shadow-[inset_3px_3px_0px_#E2C596,inset_-3px_-3px_0px_#6E512B,4px_4px_0px_rgba(0,0,0,0.45)] flex flex-col overflow-hidden" data-lenis-prevent>

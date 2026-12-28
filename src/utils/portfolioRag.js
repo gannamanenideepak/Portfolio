@@ -33,7 +33,7 @@ const SYNONYMS = {
   coding: ['dsa', 'leetcode', 'codeforces', 'codechef', 'github', 'programming'],
   college: ['iiitdm', 'kurnool', 'btech', 'education', 'cgpa', 'degree'],
   university: ['iiitdm', 'kurnool', 'btech', 'education', 'cgpa'],
-  cgpa: ['education', 'iiitdm', '7.47', 'score', 'gpa', 'jee'],
+  cgpa: ['education', 'iiitdm', '7.52', 'score', 'gpa', 'jee'],
   jee: ['education', '97.03', 'narayana', 'mpc'],
   hire: ['contact', 'email', 'internship', 'internships', 'freelance', 'fulltime', 'role', 'roles'],
   job: ['contact', 'email', 'internship', 'internships', 'fulltime', 'roles'],

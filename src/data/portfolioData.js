@@ -64,7 +64,64 @@ export const projectCategories = [
 // 10 Projects split across 2 auto-scrolling rows (5 per row)
 // Only real screenshots are rendered. No fake/placeholder dark schematic mockups.
 export const projectsData = [
-  // --- ROW 1 (5 Projects scrolling left) ---
+  {
+    id: "tradetick",
+    title: "TradeTick",
+    subtitle: "AI Trading Analyst & Paper Portfolio",
+    category: "AI / GenAI",
+    featured: true,
+    hasRealScreenshot: true,
+    thumbnail: "/assets/tradetick/thumbnail.webp",
+    images: ["/assets/tradetick/thumbnail.webp"],
+    liveUrl: "https://tradetick.onrender.com/",
+    githubUrl: "https://github.com/gannamanenideepak/TradeTick",
+    metric: "Live TwelveData + Finnhub + Alpaca paper trading with LangSmith eval",
+    bullets: [
+      "Built a single-user AI stock trading analyst & paper-trading platform with FastAPI, LangChain, Gemini 3.5 Flash Lite, LangSmith, React, TypeScript, WebGL2, and GSAP.",
+      "Queries live market data (TwelveData), 7-day company news (Finnhub), and live paper accounts (Alpaca) at runtime with explicit RSI(14) & 50/200 SMA cutoffs, FIFO P&L analytics, and strategy backtesting."
+    ],
+    description: "TradeTick is a single-user AI stock trading analyst and paper-trading platform built with FastAPI, LangChain, Gemini 3.5 Flash Lite, LangSmith, and React / TypeScript / WebGL2 / GSAP. It queries live market data, 7-day company news, and your live Alpaca paper account at runtime, explains every BUY / SELL / HOLD decision with explicit RSI & SMA cutoffs, and includes a strategy backtester and LangSmith evaluation suite.",
+    techStack: ["FastAPI", "LangChain", "Gemini 3.5 Flash Lite", "LangSmith", "React", "TypeScript", "WebGL2", "GSAP"]
+  },
+  {
+    id: "craft-a-game",
+    title: "Craft a Game",
+    subtitle: "3-Agent AI Game Studio Compiled to WebAssembly",
+    category: "AI / GenAI",
+    featured: true,
+    hasRealScreenshot: true,
+    thumbnail: "/assets/craft-a-game/thumbnail.webp",
+    images: ["/assets/craft-a-game/thumbnail.webp"],
+    liveUrl: "https://aatagallu.onrender.com/",
+    githubUrl: "https://github.com/gannamanenideepak/craft-a-game",
+    metric: "3 CrewAI agents design, code, QA-test & compile Pygame to WebAssembly",
+    bullets: [
+      "Built a 3-agent CrewAI workshop (Designer -> Developer -> QA Tester) with live SSE progress, checkpoint resume, multi-key Gemini fallback, and 7 instant cached arcade/AI games.",
+      "Compiles generated Pygame scripts via Pygbag into browser-playable WebAssembly links inside a Sandbox Pixel World UI with Day/Night cycle and 8-bit Web Audio."
+    ],
+    description: "Type a 2D game idea and three AI agents (Designer, Developer, QA Tester) design, code, QA-test, and compile it via Pygbag into a live playable WebAssembly browser link, backed by FastAPI, SSE streaming, Docker, and optional Upstash Redis.",
+    techStack: ["CrewAI", "Gemini", "FastAPI", "Pygbag", "WebAssembly", "Docker", "Redis"]
+  },
+  {
+    id: "almirah",
+    title: "Almirah",
+    subtitle: "Local-First Wardrobe & 7-Day Outfit Planner",
+    category: "Full-Stack",
+    featured: true,
+    hasRealScreenshot: false,
+    thumbnail: null,
+    images: [],
+    liveUrl: null,
+    githubUrl: "https://github.com/gannamanenideepak/wardrobe",
+    metric: "Zero-account browser IndexedDB cabinet with 7-day outfit planner",
+    bullets: [
+      "Designed a local-first wardrobe and 7-day outfit planner where clothes live in a warm walnut cabinet on screen.",
+      "Stores everything in browser IndexedDB on-device with zero accounts, subscriptions, shopping links, or uploads."
+    ],
+    description: "Almirah is a local-first wardrobe and outfit planner. Your clothes live in a warm walnut cabinet on screen — knits folded on shelves, trousers on clip hangers, shoes on a rack — giving you a seven-day plan you can swap, shuffle, mark worn, and dress from in the morning.",
+    techStack: ["IndexedDB", "Local-First", "JavaScript", "CSS3", "HTML5"]
+  },
+  // --- ROW 1 (6 Projects scrolling left) ---
   {
     id: "tri-voice-agents",
     title: "Tri-Voice Agents",
@@ -187,22 +244,22 @@ export const projectsData = [
   },
   {
     id: "cricket-score-predictor",
-    title: "Cricket Score Predictor",
-    subtitle: "Random Forest ML Regression on Live Match Data",
+    title: "Crease Master",
+    subtitle: "Ball-by-Ball T20 & IPL Score Predictor (LSTM + RF)",
     category: "ML & Vision",
     featured: false,
     hasRealScreenshot: true,
     thumbnail: "/assets/cricket-predictor/thumbnail.webp",
     images: ["/assets/cricket-predictor/thumbnail.webp"],
-    liveUrl: null,
+    liveUrl: "https://srh-uppal.vercel.app/",
     githubUrl: "https://github.com/gannamanenideepak/Cricket_score_predictor",
-    metric: "Trained on ball-by-ball match dynamics with R² evaluation",
+    metric: "67.18% R² (Sequence LSTM) · 12.29 MAE across 157 unseen test matches",
     bullets: [
-      "Trained a Random Forest regression model to predict final innings scores from dynamic live match-state features.",
-      "Performed data preprocessing, categorical encoding, and feature engineering across thousands of match overs."
+      "Trained on 781 IPL + T20I matches (95,981 ball-by-ball deliveries) with strict match-level GroupShuffleSplit (624 train / 157 unseen test matches, overs >= 5.0) and zero-leakage stadium over-by-over run rates.",
+      "Benchmarked Sequence LSTM (67.18% R², 16.04 RMSE, 12.29 MAE), Random Forest (66.12% R², 15.63 RMSE, 11.64 MAE), and Linear Regression (65.70% R²)."
     ],
-    description: "Machine learning regression system designed to forecast final match totals by training on granular ball-by-ball historical match datasets. Features include current runs, wickets fallen, overs bowled, runs scored in the last 5 overs, and team strike rates.",
-    techStack: ["Python", "Scikit-learn", "Random Forest", "Pandas", "NumPy", "Matplotlib"]
+    description: "Crease Master predicts first-innings T20 & IPL cricket scores from ball-by-ball match dynamics across 781 matches (95,981 deliveries), comparing a 20-ball Sequence LSTM with Stadium Run Rates (67.18% R²) against Random Forest and Linear Regression on 14,445 unseen test rows.",
+    techStack: ["Python", "Sequence LSTM", "Random Forest", "Scikit-learn", "Pandas", "Vercel"]
   },
   {
     id: "gym-management-dbms",
@@ -361,7 +418,7 @@ export const educationData = [
     degree: "B.Tech in Computer Science and Engineering",
     institution: "Indian Institute of Information Technology Design and Manufacturing, Kurnool",
     period: "2023 – 2027",
-    score: "CGPA: 7.47 / 10"
+    score: "CGPA: 7.52 / 10"
   },
   {
     degree: "Senior Secondary (Class XII) – MPC",

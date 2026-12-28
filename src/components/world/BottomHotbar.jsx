@@ -31,21 +31,18 @@ const STATION_ICONS = [
 ]
 
 export default function BottomHotbar({
-  progress,
   activeStation,
   onSelectStation,
   onStep,
 }) {
-  const pct = Math.min(100, Math.max(0, (progress / (TOTAL_STATIONS - 1)) * 100))
-
   return (
     <div className="fixed bottom-2 sm:bottom-3 inset-x-0 z-40 pointer-events-none px-1.5 sm:px-4">
       <div className="max-w-2xl mx-auto flex flex-col items-center gap-1.5">
-        {/* Thin World Progress Bar */}
+        {/* Thin World Progress Bar (60fps GPU-driven via --world-progress) */}
         <div className="w-full max-w-[280px] sm:max-w-[440px] h-1.5 bg-[#141414] border border-[#373737] overflow-hidden">
           <div
-            className="h-full bg-[#17DD62] transition-[width] duration-75"
-            style={{ width: `${pct}%` }}
+            className="h-full bg-[#17DD62] will-change-[width]"
+            style={{ width: `calc(var(--world-progress, 0) / ${TOTAL_STATIONS - 1} * 100%)` }}
           />
         </div>
 

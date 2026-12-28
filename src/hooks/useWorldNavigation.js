@@ -9,7 +9,7 @@ export const STATIONS = [
   { id: 'dsa-contests', label: 'DSA Platforms', short: 'DSA', index: 3 },
   { id: 'github', label: 'GitHub Activity', short: 'Git', index: 4 },
   { id: 'research', label: 'Research Paper', short: 'Paper', index: 5 },
-  { id: 'projects', label: 'Projects (9)', short: 'Work', index: 6 },
+  { id: 'projects', label: 'Projects (12)', short: 'Work', index: 6 },
   { id: 'skills', label: 'Skills Chests', short: 'Skill', index: 7 },
   { id: 'games', label: 'LinkedIn Games', short: 'Game', index: 8 },
   { id: 'contact', label: 'Contact + Footer', short: 'Camp', index: 9 },
@@ -18,17 +18,22 @@ export const STATIONS = [
 export const TOTAL_STATIONS = STATIONS.length
 
 export function useWorldNavigation(prefersReducedMotion) {
-  const [progress, setProgress] = useState(0) // 0 to TOTAL_STATIONS - 1
+  const [activeStation, setActiveStation] = useState(0)
   const [facing, setFacing] = useState('right')
   const [isWalking, setIsWalking] = useState(false)
   const [walkSpeed, setWalkSpeed] = useState(1)
 
   const lenisRef = useRef(null)
+  const progressRef = useRef(0)
+  const activeStationRef = useRef(0)
+  const facingRef = useRef('right')
+  const isWalkingRef = useRef(false)
+  const walkSpeedRef = useRef(1)
   const lastScrollYRef = useRef(0)
   const stopTimeoutRef = useRef(null)
   const lastStepTimeRef = useRef(0)
 
-  // Initialize Lenis smooth scroll over the tall 600vh invisible scroll driver
+  // Initialize Lenis smooth scroll over the tall 1000svh invisible scroll driver
   useEffect(() => {
     if (typeof window === 'undefined') return
 
@@ -36,13 +41,34 @@ export function useWorldNavigation(prefersReducedMotion) {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
       const norm = Math.min(1, Math.max(0, currentScrollY / maxScroll))
       const stationProgress = norm * (TOTAL_STATIONS - 1)
-      const delta = currentScrollY - lastScrollYRef.current
+      progressRef.current = stationProgress
 
-      if (Math.abs(delta) > 0.4) {
-        setFacing(delta > 0 ? 'right' : 'left')
-        setIsWalking(true)
-        const speedMult = Math.min(2.2, Math.max(0.75, Math.abs(delta) / 14))
-        setWalkSpeed(speedMult)
+      // Drive GPU camera & parallax directly via CSS variable (zero React re-renders per frame)
+      document.documentElement.style.setProperty('--world-progress', stationProgress.toFixed(5))
+
+      const nextStation = Math.min(TOTAL_STATIONS - 1, Math.max(0, Math.round(stationProgress)))
+      if (nextStation !== activeStationRef.current) {
+        activeStationRef.current = nextStation
+        setActiveStation(nextStation)
+      }
+
+      const delta = currentScrollY - lastScrollYRef.current
+      if (Math.abs(delta) > 0.35) {
+        const nextFacing = delta > 0 ? 'right' : 'left'
+        if (nextFacing !== facingRef.current) {
+          facingRef.current = nextFacing
+          setFacing(nextFacing)
+        }
+        if (!isWalkingRef.current) {
+          isWalkingRef.current = true
+          setIsWalking(true)
+        }
+
+        const speedMult = Math.min(2.2, Math.max(0.8, Math.abs(delta) / 14))
+        if (Math.abs(speedMult - walkSpeedRef.current) >= 0.2) {
+          walkSpeedRef.current = speedMult
+          setWalkSpeed(speedMult)
+        }
 
         const now = performance.now()
         if (now - lastStepTimeRef.current > 260) {
@@ -52,13 +78,15 @@ export function useWorldNavigation(prefersReducedMotion) {
 
         clearTimeout(stopTimeoutRef.current)
         stopTimeoutRef.current = setTimeout(() => {
+          isWalkingRef.current = false
           setIsWalking(false)
         }, 120)
       }
 
       lastScrollYRef.current = currentScrollY
-      setProgress(stationProgress)
     }
+
+    updateFromScroll(window.scrollY)
 
     if (prefersReducedMotion) {
       const onNativeScroll = () => updateFromScroll(window.scrollY)
@@ -67,11 +95,11 @@ export function useWorldNavigation(prefersReducedMotion) {
     }
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.11,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.4,
+      gestureOrientation: 'both',
     })
     lenisRef.current = lenis
 
@@ -94,60 +122,19 @@ export function useWorldNavigation(prefersReducedMotion) {
     }
   }, [prefersReducedMotion])
 
-  // Support horizontal wheel / horizontal swipe on the fixed stage
-  useEffect(() => {
-    let touchStartX = 0
-    let touchStartY = 0
-
-    const onWheel = (e) => {
-      if (e.target?.closest?.('[data-lenis-prevent]')) return
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
-        window.scrollBy({ top: e.deltaX })
+  const goToStation = useCallback(
+    (stationIndex) => {
+      const clamped = Math.max(0, Math.min(TOTAL_STATIONS - 1, stationIndex))
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      const targetY = (clamped / (TOTAL_STATIONS - 1)) * maxScroll
+      const currentStation = Math.round(progressRef.current)
+      if (clamped !== currentStation) {
+        const nextFacing = clamped > currentStation ? 'right' : 'left'
+        facingRef.current = nextFacing
+        setFacing(nextFacing)
       }
-    }
-
-    const onTouchStart = (e) => {
-      if (e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX
-        touchStartY = e.touches[0].clientY
-      }
-    }
-
-    const onTouchMove = (e) => {
-      if (e.target?.closest?.('[data-lenis-prevent]')) return
-      if (e.touches.length !== 1) return
-      const dx = touchStartX - e.touches[0].clientX
-      const dy = touchStartY - e.touches[0].clientY
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) {
-        window.scrollBy({ top: dx * 1.4 })
-        touchStartX = e.touches[0].clientX
-        touchStartY = e.touches[0].clientY
-      }
-    }
-
-    window.addEventListener('wheel', onWheel, { passive: true })
-    window.addEventListener('touchstart', onTouchStart, { passive: true })
-    window.addEventListener('touchmove', onTouchMove, { passive: true })
-    return () => {
-      window.removeEventListener('wheel', onWheel)
-      window.removeEventListener('touchstart', onTouchStart)
-      window.removeEventListener('touchmove', onTouchMove)
-    }
-  }, [])
-
-  const scrollByStep = useCallback(
-    (direction) => {
-      const stepPx = Math.max(240, window.innerHeight * 0.42)
-      const targetY = Math.max(
-        0,
-        Math.min(
-          document.documentElement.scrollHeight - window.innerHeight,
-          window.scrollY + direction * stepPx
-        )
-      )
-      setFacing(direction > 0 ? 'right' : 'left')
       if (lenisRef.current && !prefersReducedMotion) {
-        lenisRef.current.scrollTo(targetY, { duration: 0.45 })
+        lenisRef.current.scrollTo(targetY, { duration: 0.95 })
       } else {
         window.scrollTo({ top: targetY })
       }
@@ -155,22 +142,12 @@ export function useWorldNavigation(prefersReducedMotion) {
     [prefersReducedMotion]
   )
 
-  const goToStation = useCallback(
-    (stationIndex) => {
-      const clamped = Math.max(0, Math.min(TOTAL_STATIONS - 1, stationIndex))
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      const targetY = (clamped / (TOTAL_STATIONS - 1)) * maxScroll
-      const currentStation = Math.round(progress)
-      if (clamped !== currentStation) {
-        setFacing(clamped > currentStation ? 'right' : 'left')
-      }
-      if (lenisRef.current && !prefersReducedMotion) {
-        lenisRef.current.scrollTo(targetY, { duration: 1.1 })
-      } else {
-        window.scrollTo({ top: targetY })
-      }
+  const scrollByStep = useCallback(
+    (direction) => {
+      const currentStation = Math.round(progressRef.current)
+      goToStation(currentStation + direction)
     },
-    [progress, prefersReducedMotion]
+    [goToStation]
   )
 
   // Keyboard ArrowLeft/ArrowRight & A/D navigation
@@ -187,10 +164,7 @@ export function useWorldNavigation(prefersReducedMotion) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [scrollByStep])
 
-  const activeStation = Math.min(TOTAL_STATIONS - 1, Math.max(0, Math.round(progress)))
-
   return {
-    progress,
     activeStation,
     facing,
     isWalking,

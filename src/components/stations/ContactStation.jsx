@@ -31,13 +31,13 @@ export default function ContactStation({ onBackToStart }) {
   return (
     <section
       id="contact"
-      className="w-[100vw] h-screen shrink-0 pt-14 sm:pt-16 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
+      className="w-[100vw] h-svh shrink-0 pt-14 sm:pt-16 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
     >
       {/* Achievement Unlocked Toast */}
       {copied && (
         <div
           role="status"
-          className="fixed top-16 right-4 z-50 bg-[#2D2D34] text-[#F5F5F5] border-[3px] border-[#FCEE4B] px-4 py-2.5 shadow-[4px_4px_0px_rgba(0,0,0,0.6)] flex items-center gap-2.5"
+          className="fixed top-16 right-3 sm:right-4 z-50 max-w-[calc(100vw-1.5rem)] bg-[#2D2D34] text-[#F5F5F5] border-[3px] border-[#FCEE4B] px-3 sm:px-4 py-2 shadow-[4px_4px_0px_rgba(0,0,0,0.6)] flex items-center gap-2.5"
         >
           <Award className="w-5 h-5 text-[#FCEE4B] shrink-0" />
           <div>
@@ -85,7 +85,7 @@ export default function ContactStation({ onBackToStart }) {
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-[#3F7024]" />
-                  <span>Copied {personalInfo.email}</span>
+                  <span>Copied!</span>
                 </>
               ) : (
                 <>

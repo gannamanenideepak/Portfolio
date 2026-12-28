@@ -27,10 +27,10 @@ export default function GamesStation({ isActive = false }) {
     <section
       id="games"
       ref={sectionRef}
-      className="w-[100vw] h-screen shrink-0 pt-14 sm:pt-16 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
+      className="w-[100vw] h-svh shrink-0 pt-14 sm:pt-16 pb-48 sm:pb-20 px-3 sm:px-6 lg:px-10 flex items-start sm:items-center justify-center"
     >
       {/* Redstone Game Room Panel */}
-      <div className="max-w-6xl w-full max-h-[calc(100vh-215px)] sm:max-h-[calc(100vh-120px)] overflow-y-auto sm:overflow-hidden no-scrollbar bg-[#1B1726] border-[3px] border-[#E53935] shadow-[inset_3px_3px_0px_#3A263D,inset_-3px_-3px_0px_#0D0A14,4px_4px_0px_rgba(0,0,0,0.5)] flex flex-col" data-lenis-prevent>
+      <div className="max-w-6xl w-full max-h-[calc(100vh-215px)] sm:max-h-[calc(100vh-120px)] overflow-y-auto sm:overflow-hidden no-scrollbar bg-[#1B1726] border-[3px] border-[#E53935] shadow-[inset_3px_3px_0px_#3A263D,inset_-3px_-3px_0px_#0D0A14,0_0_18px_rgba(229,57,53,0.3),4px_4px_0px_rgba(0,0,0,0.5)] flex flex-col" data-lenis-prevent>
         <div className="bg-[#2A1B1D] px-4 py-2.5 border-b-[3px] border-[#E53935] flex items-center justify-between gap-2">
           <div>
             <span className="font-pixel text-[10px] text-[#E53935] uppercase">
@@ -76,11 +76,18 @@ export default function GamesStation({ isActive = false }) {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="mt-2 flex items-center gap-2">
-                  <span className="w-2 h-2 bg-[#E53935]" aria-hidden="true" />
-                  <span className="text-xs font-pixel uppercase text-[#FFFFFF]">
-                    {item.game}
-                  </span>
+                <div className="mt-2 w-full flex items-center justify-between gap-2 px-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 bg-[#E53935] animate-pulse" aria-hidden="true" />
+                    <span className="text-xs font-pixel uppercase text-[#FFFFFF]">
+                      {item.game}
+                    </span>
+                  </div>
+                  {item.streak && (
+                    <span className="text-[10px] font-mono text-[#FCEE4B] bg-[#141414] px-1.5 py-0.5 border border-[#E53935]/60">
+                      {item.streak}
+                    </span>
+                  )}
                 </div>
               </McPanel>
             ))}
